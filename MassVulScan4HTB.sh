@@ -164,9 +164,9 @@ echo -e "${green_color}\r[V] Host ${host} Found!${end_color} - ${yellow_color}$(
 echo -e "${blue_color}[-] Verifying Masscan parameters and running the tool...please, be patient!${end_color}"
 
 if [[ $(id -u) = "0" ]]; then
-	masscan --open ${ports} --source-port 40000 "${host}" -e "${interface}" --max-rate "${rate}" -oL masscan-output.txt
+	docker run -it --network host --rm adarnimrod/masscan --open ${ports} --source-port 40000 "${host}" -e "${interface}" --max-rate "${rate}" -oL masscan-output.txt
 else
-	sudo masscan --open ${ports} --source-port 40000 -iL "${hosts}" -e "${interface}" --max-rate "${rate}" -oL masscan-output.txt
+	sudo docker run -it --network host --rm adarnimrod/masscan --open ${ports} --source-port 40000 "${host}" -e "${interface}" --max-rate "${rate}" -oL masscan-output.txt
 fi
 
 if [[ $? != "0" ]]; then
